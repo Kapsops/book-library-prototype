@@ -1,0 +1,25 @@
+{
+  "name": "Библиотека — прототип",
+  "short_name": "Библиотека",
+  "description": "Прототип локальной библиотеки: своя копия, папка или Яндекс Диск",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c1d1f",
+  "theme_color": "#1c1d1f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

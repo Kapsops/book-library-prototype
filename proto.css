@@ -1,0 +1,72 @@
+/* Интерфейс прототипа: кнопка хранения, диалог настроек, конфликт, уведомление. */
+#storageDialog [hidden], #conflictDialog [hidden]{display:none !important}
+.storage-btn{width:auto;min-width:36px;height:36px;min-height:36px;padding:0 10px;border-color:transparent;background:transparent;color:var(--muted);border-radius:999px;font-size:var(--fs-xs);gap:5px}
+.storage-btn:hover{background:var(--panel2);color:var(--ink);border-color:transparent}
+.storage-btn[data-state="folder"] .storage-label::before,
+.storage-btn[data-state="yandex"] .storage-label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
+.storage-label{white-space:nowrap}
+@media (max-width:760px){.storage-label{display:none}.storage-btn{width:34px;min-width:34px;height:34px;min-height:34px;padding:0}}
+
+#protoToast{position:fixed;left:50%;bottom:22px;z-index:60;max-width:min(600px,calc(100vw - 24px));padding:11px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 16px 45px rgba(0,0,0,.38);font-size:var(--fs-sm);line-height:1.45;opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .2s,transform .2s;text-align:center}
+#protoToast.on{opacity:1;pointer-events:auto;transform:translate(-50%,0);cursor:pointer}
+
+dialog.pmodal{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg-deep);color:var(--ink);width:min(700px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);box-shadow:0 30px 100px rgba(0,0,0,.6);font:inherit}
+dialog.pmodal-wide{width:min(820px,calc(100vw - 24px))}
+dialog.pmodal::backdrop{background:rgba(0,0,0,.58);backdrop-filter:blur(3px)}
+.pmodal-inner{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 22px 15px;border-bottom:1px solid var(--line);flex:none}
+.phead h2{margin:3px 0 0;font-size:var(--fs-2xl);line-height:1.15;letter-spacing:normal}
+.peye{font-size:var(--fs-xs);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pbody{padding:18px 22px;overflow:auto;min-height:0}
+.plead{margin:0 0 15px;color:var(--muted);font-size:var(--fs-sm);line-height:1.55;max-width:62ch}
+.pfoot{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 22px;border-top:1px solid var(--line);flex:none;background:var(--bg)}
+.pfoot .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.pcard{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 11px;background:var(--panel);transition:border-color .15s,background .15s}
+.pcard.active{border-color:color-mix(in srgb,var(--good) 70%,var(--line));background:color-mix(in srgb,var(--good) 7%,var(--panel))}
+.pcardtop{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ptitle{font-weight:720;font-size:var(--fs-lg);line-height:1.25}
+.psub{color:var(--faint);font-size:var(--fs-xs);margin-top:3px}
+.pbadge{flex:none;border-radius:999px;padding:2px 8px;font-size:var(--fs-xs);color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);border:1px solid color-mix(in srgb,var(--good) 35%,transparent)}
+.ptext{margin:8px 0 0;color:var(--muted);font-size:var(--fs-sm);line-height:1.5;max-width:68ch}
+.pdetail{margin:6px 0 0;color:var(--ink);font-size:var(--fs-xs);line-height:1.45;overflow-wrap:anywhere}
+.pnote{margin:7px 0 0;color:var(--faint);font-size:var(--fs-xs);line-height:1.45;max-width:68ch}
+.pcontrols{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.prow label{font-size:var(--fs-xs);color:var(--muted);flex:none}
+#yaClientId{flex:1;min-width:200px;min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg-deep);outline:none;font-size:var(--fs-sm)}
+#yaClientId:focus{border-color:var(--line-strong);box-shadow:0 0 0 3px var(--accent-soft)}
+.pdetails{margin-top:11px;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:var(--fs-xs);line-height:1.55;max-width:68ch}
+.pdetails summary{cursor:pointer;color:var(--ink);min-height:28px}
+.pdetails ol{margin:8px 0 0;padding-left:20px}
+.pdetails li{margin:4px 0}
+.pcopyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.pcopyrow code{flex:1;min-width:180px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-deep);color:var(--ink);overflow-wrap:anywhere;font-size:var(--fs-xs)}
+.pstatblock{margin-top:15px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--bg-deep)}
+.psync{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--ink)}
+.psync.ok{color:var(--good)}
+.psync.warn{color:var(--warn)}
+.psync.err{color:var(--danger)}
+.plast{margin-top:5px;font-size:var(--fs-xs);color:var(--faint)}
+.pconflictwrap{margin-top:9px}
+
+.pconflict{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 12px;background:var(--panel)}
+.pconflict h3{margin:0 0 9px;font-size:var(--fs-md);line-height:1.35}
+.pcompare{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pcompare>div{min-width:0}
+.pcomparehead{font-size:var(--fs-xs);color:var(--muted);margin-bottom:5px}
+.pcompare pre{margin:0;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg-deep);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto;font-size:var(--fs-xs);line-height:1.45}
+.pchoices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.perror{margin:10px 0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--danger) 45%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--danger) 10%,transparent);color:var(--danger);font-size:var(--fs-sm)}
+
+@media (max-width:600px){
+  .phead{padding:15px 15px 12px}
+  .pbody{padding:14px 15px}
+  .pfoot{padding:12px 15px}
+  .pcard{padding:13px 13px}
+  .pcompare{grid-template-columns:1fr}
+  .pcompare pre{max-height:150px}
+  .pmodal-inner{max-height:calc(100dvh - 16px)}
+  dialog.pmodal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){#protoToast{transition:none}}

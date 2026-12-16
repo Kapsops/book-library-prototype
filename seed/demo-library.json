@@ -1,0 +1,416 @@
+{
+  "series": [
+    {
+      "id": "zszwl23",
+      "title": "Дозоры",
+      "author": "Сергей Лукьяненко",
+      "source": "fantlab",
+      "saga": 1279,
+      "link": "https://fantlab.ru/work1279",
+      "books": [
+        {
+          "id": "fl1255",
+          "fl": 1255,
+          "title": "Ночной Дозор",
+          "year": 1998,
+          "type": "роман",
+          "notfinished": false,
+          "rating": 5,
+          "read": true,
+          "note": "Сильное начало цикла — перечитала бы.",
+          "votes": 11882,
+          "fr": 8.29,
+          "big": true,
+          "genre": [
+            "Фэнтези",
+            "Городское фэнтези"
+          ],
+          "gset": 1,
+          "cv": 1,
+          "cover": "https://fantlab.ru/images/editions/small/7879?r=1492533737",
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/sergey-lukyanenko/nochnoy-dozor-119466/",
+              "audio": "https://www.litres.ru/audiobook/sergey-lukyanenko/nochnoy-dozor-2469805/",
+              "rating": 4.7,
+              "votes": 2359
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/nochnoy-dozor-FVvJyn5e",
+              "audio": "https://books.yandex.ru/audiobooks/nochnoy-dozor-yolWzcli",
+              "up": 2124,
+              "down": 0
+            },
+            "author_today": {
+              "text": "https://author.today/work/293345",
+              "likes": 749
+            }
+          },
+          "desc": "Где-то совсем рядом с нами существует другой мир.\nРядом - и в то же время бесконечно далеко, потому что простым людям туда дороги нет.\nЭто мир Иных - существ, которые произошли от людей, но не считают себя людьми.\nЭто мир магии и волшебства, колдунов и ведьм, вампиров и оборотней.\nЭто мир, где сошлись в невидимом для нас поединке силы Света и Тьмы.\nВзгляните на этот удивительный мир глазами тех его обитателей, что защищают нас от порождений ночи...",
+          "dset": 1
+        },
+        {
+          "id": "fl1260",
+          "fl": 1260,
+          "title": "Дневной Дозор",
+          "year": 2000,
+          "type": "роман",
+          "notfinished": false,
+          "rating": 4,
+          "read": true,
+          "note": "Сюжет закручен лихо.",
+          "votes": 10103,
+          "fr": 8.09,
+          "big": true,
+          "genre": [
+            "Фэнтези",
+            "Городское фэнтези"
+          ],
+          "gset": 1,
+          "cv": 1,
+          "cover": "https://fantlab.ru/images/editions/small/710?r=1492534410",
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/sergey-lukyanenko/dnevnoy-dozor-119467/",
+              "audio": "https://www.litres.ru/audiobook/sergey-lukyanenko/dnevnoy-dozor-2469815/",
+              "rating": 4.8,
+              "votes": 1334
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/dnevnoy-dozor-NYvUo70h",
+              "audio": "https://books.yandex.ru/audiobooks/dnevnoy-dozor-uPsp5ncS",
+              "up": 1309,
+              "down": 0
+            },
+            "author_today": {
+              "text": "https://author.today/work/293347",
+              "likes": 498
+            }
+          },
+          "desc": "\"Ночные охотники\" городских улиц. Вампиры и оборотни, колдуньи и ведьмаки. Те, что живут в часы, когда опускается на землю мгла. Те, что веками противостоят силам белых магов. Потому что понимают - равновесие должно быть соблюдено. Потому что понимают - Тьма для этого мира не менее важна, чем Свет.",
+          "dset": 1
+        },
+        {
+          "id": "fl1276",
+          "fl": 1276,
+          "title": "Сумеречный Дозор",
+          "year": 2003,
+          "type": "роман",
+          "notfinished": false,
+          "rating": 0,
+          "read": false,
+          "note": "",
+          "votes": 8982,
+          "fr": 7.93,
+          "big": true,
+          "genre": [
+            "Фэнтези",
+            "Городское фэнтези"
+          ],
+          "gset": 1,
+          "cv": 1,
+          "cover": "https://fantlab.ru/images/editions/small/729?r=1648064675",
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/sergey-lukyanenko/sumerechnyy-dozor-119468/",
+              "audio": "https://www.litres.ru/audiobook/sergey-lukyanenko/sumerechnyy-dozor-2779365/",
+              "rating": 4.8,
+              "votes": 1629
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/sumerechnyy-dozor-yCXu1qoh",
+              "audio": "https://books.yandex.ru/audiobooks/sumerechnyy-dozor-c3CsaLcj",
+              "up": 1363,
+              "down": 0
+            },
+            "author_today": {
+              "text": "https://author.today/work/293349",
+              "likes": 522
+            }
+          },
+          "desc": "Рожденный человеком - не способен стать Иным.\nТак было всегда.\nНа этом стоит равновесие между Ночным и Дневным Дозорами. Между Светлыми и Темными магами.\nЧто случится, если кто-то сможет превращать в Иных самых обычных людей?\nЕсли Светлый маг Гесер и Темный маг Завулон будут вынуждены действовать вместе?\nЕсли в элитном жилом комплексе \"Ассоль\", в маленькой подмосковной деревушке и в скором поезде Москва - Алматы будет поставлено на карту само существование Иных - и людей?",
+          "dset": 1
+        }
+      ],
+      "showAll": true,
+      "note": "",
+      "rating": 0,
+      "created": 1797348672329,
+      "updated": 1797435072329,
+      "sitesUpdated": 1797262299648,
+      "readingNow": true
+    },
+    {
+      "id": "4h4hhbf",
+      "title": "Диптаун",
+      "author": "Сергей Лукьяненко",
+      "source": "fantlab",
+      "saga": 6414,
+      "link": "https://fantlab.ru/work6414",
+      "books": [
+        {
+          "id": "fl1242",
+          "fl": 1242,
+          "title": "Лабиринт отражений",
+          "year": 1997,
+          "type": "роман",
+          "notfinished": false,
+          "rating": 5,
+          "read": true,
+          "note": "Любимая книга цикла: виртуальный мир, в который веришь.",
+          "votes": 10262,
+          "fr": 8.54,
+          "big": true,
+          "genre": [
+            "Фантастика",
+            "Киберпанк"
+          ],
+          "gset": 1,
+          "cv": 1,
+          "cover": "https://fantlab.ru/images/editions/small/187638?r=1550451495",
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/sergey-lukyanenko/labirint-otrazheniy-119457/",
+              "audio": "https://www.litres.ru/audiobook/sergey-lukyanenko/labirint-otrazheniy-9532918/",
+              "rating": 4.6,
+              "votes": 1973
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/labirint-otrazheniy-ZKyMOiRG",
+              "audio": "https://books.yandex.ru/audiobooks/labirint-otrazheniy-pU9RMACX",
+              "up": 1131,
+              "down": 0
+            }
+          },
+          "desc": "Отпусти меня, глубина…\nВиртуальный мир – это теперь не просто абстрактное слово, а целый город под названием Диптаун, куда хочет попасть каждый. Ведь там можно все - примерять любые маски, играть, работать, общаться, творить, как что-то благое, так и сеять негатив.\nТеперь сидящие за монитором люди перестают воспринимать нарисованное, а видят окружающее реальным. В этот мир легко погрузиться, но тяжело выплыть. Именно поэтому виртуальность теперь называется ГЛУБИНА.\nБиологические потребности - это последнее, что связывает человека с реальностью, ведь многие хотят остаться там, в виртуальности.\nНо есть среди бесчисленного количества рядовых пользователей везунчики, которые по непонятным причинам оказались наделенными особыми способностями. Здесь их называют ДАЙВЕРАМИ – они способны входить в глубину и покидать ее по собственному желанию. Они никогда не перестают путать нарисованное и реальное.\nИменно на дайверов ложится ответственность за глубину…",
+          "dset": 1
+        },
+        {
+          "id": "fl1257",
+          "fl": 1257,
+          "title": "Фальшивые зеркала",
+          "year": 1999,
+          "type": "роман",
+          "notfinished": false,
+          "rating": 4,
+          "read": true,
+          "note": "",
+          "votes": 7893,
+          "fr": 8.4,
+          "big": true,
+          "genre": [
+            "Фантастика",
+            "Киберпанк"
+          ],
+          "gset": 1,
+          "cv": 1,
+          "cover": "https://fantlab.ru/images/editions/small/779?r=1531681250",
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/sergey-lukyanenko/falshivye-zerkala-119458/",
+              "audio": "https://www.litres.ru/audiobook/sergey-lukyanenko/falshivye-zerkala-9532975/",
+              "rating": 4.7,
+              "votes": 757
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/falshivye-zerkala-uWCMc44a",
+              "audio": "https://books.yandex.ru/audiobooks/falshivye-zerkala-TP0iAq7e",
+              "up": 564,
+              "down": 0
+            }
+          },
+          "desc": "В виртуальном мире возможно все - невозможно только умереть. Так было раньше - теперь не так. Где-то в лабиринтах Глубины объявился таинственный Некто, обладающий умением убивать по-настоящему. Но смерть людей в Глубине - это смерть и самой Глубины.\nИ тогда на улицы Диптауна выходят дайверы...",
+          "dset": 1
+        },
+        {
+          "id": "fl1264",
+          "fl": 1264,
+          "title": "Прозрачные витражи",
+          "year": 2000,
+          "type": "повесть",
+          "notfinished": false,
+          "rating": 3,
+          "read": true,
+          "note": "Завершение цикла — уже не так захватило.",
+          "votes": 5257,
+          "fr": 7.65,
+          "big": true,
+          "genre": [
+            "Фантастика",
+            "Киберпанк"
+          ],
+          "gset": 1,
+          "cv": 1,
+          "cover": "https://fantlab.ru/images/editions/small/417343?r=1720634755",
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/sergey-lukyanenko/prozrachnye-vitrazhi-119456/",
+              "audio": "https://www.litres.ru/audiobook/sergey-lukyanenko/prozrachnye-vitrazhi-9533000/",
+              "rating": 4.4,
+              "votes": 499
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/prozrachnye-vitrazhi-NHHOk33i",
+              "audio": "https://books.yandex.ru/audiobooks/prozrachnye-vitrazhi-TNo84sdj",
+              "up": 332,
+              "down": 18
+            }
+          },
+          "desc": "Молодая юрист-стажёр Карина отправляется на первую в своей жизни инспекцию виртуальной тюрьмы Диптауна. По слухам там творится что-то странное. Но действительность оказывается ещё более пугающей, чем можно было бы предположить сначала – из заключенных искусственно пытаются сделать дайверов...",
+          "dset": 1
+        }
+      ],
+      "showAll": true,
+      "note": "",
+      "rating": 0,
+      "created": 1797262272329,
+      "updated": 1797431472329,
+      "sitesUpdated": 1797262299648,
+      "readingNow": false
+    },
+    {
+      "id": "arsyeqc",
+      "title": "Архив Буресвета",
+      "author": "Брендон Сандерсон",
+      "source": "litres",
+      "lit": 425357,
+      "link": "https://www.litres.ru/series/arhiv-buresveta-425357/",
+      "books": [
+        {
+          "id": "lit21162101",
+          "lit": 21162101,
+          "title": "Архив Буресвета. Книга 1. Путь королей",
+          "author": "Брендон Сандерсон",
+          "year": null,
+          "type": "",
+          "notfinished": false,
+          "rating": 5,
+          "read": true,
+          "note": "Эпичное начало, но разгон долгий.",
+          "votes": 0,
+          "big": true,
+          "url": "https://www.litres.ru/book/brendon-sanderson/put-koroley-21162101/",
+          "cover": "https://cdn.litres.ru/pub/c/cover_415/21162101",
+          "rt5": 4.8,
+          "rt5c": 1140,
+          "desc": "Масштабная сага погружает читателя в удивительный мир, не уступающий мирам Дж. Р. Р. Толкина, Р. Джордана и Р. Сальваторе. Уникальная флора и фауна, тщательно продуманное политическое устройство и богатая духовная культура – здесь нет ничего случайного.\nРошар – мир во власти великих бурь, сметающих все живое на своем пути. Но есть и то, что страшнее любой великой бури, – это истинное опустошение. Одно лишь его ожидание меняет судьбы целых народов. Сумеют ли люди сплотиться перед лицом страшной угрозы? Найдется ли тот, для кого древняя клятва – жизнь прежде смерти, сила прежде слабости, путь прежде цели – станет чем-то большим, нежели просто слова?",
+          "dset": 1,
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/brendon-sanderson/put-koroley-21162101/",
+              "audio": "",
+              "rating": 4.8,
+              "votes": 1140
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/arhiv-buresveta-kniga-1-put-koroley-WvlvVfrL",
+              "audio": "",
+              "up": 1084,
+              "down": 0
+            }
+          }
+        },
+        {
+          "id": "lit24830568",
+          "lit": 24830568,
+          "title": "Архив Буресвета. Книга 2. Слова сияния",
+          "author": "Брендон Сандерсон",
+          "year": null,
+          "type": "",
+          "notfinished": false,
+          "rating": 5,
+          "read": true,
+          "note": "",
+          "votes": 0,
+          "big": true,
+          "url": "https://www.litres.ru/book/brendon-sanderson/slova-siyaniya-24830568/",
+          "cover": "https://cdn.litres.ru/pub/c/cover_415/24830568",
+          "rt5": 4.9,
+          "rt5c": 790,
+          "desc": "Вопреки ожиданиям врагов Каладин Благословенный Бурей не умер рабом, но возглавил личную гвардию великого князя, и теперь на его плечах лежит обязанность защищать самого короля. Убийца в Белом вновь сеет смерть по всему Рошару, шаг за шагом приближаясь к главной цели – Далинару Холину. Шаллан Давар ставит перед собой самую амбициозную цель из всех возможных: предотвратить возвращение Приносящих пустоту, за которым должна последовать гибель всего мира. А в это время в сердце Расколотых равнин паршенди, уставшие от многолетней войны, делают роковой выбор и обращаются за помощью к той самой силе, от которой некогда бежали их предки. Выдержат ли герои новые испытания? Станут ли новыми Сияющими рыцарями?\nНад Рошаром сгущаются тени: до конца света осталось всего-навсего шестьдесят два дня.",
+          "dset": 1,
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/brendon-sanderson/slova-siyaniya-24830568/",
+              "audio": "",
+              "rating": 4.9,
+              "votes": 790
+            },
+            "yandex": {
+              "text": "https://books.yandex.ru/books/arhiv-buresveta-kniga-2-slova-siyaniya-MQLjPUe4",
+              "audio": "",
+              "up": 796,
+              "down": 0
+            }
+          }
+        },
+        {
+          "id": "lit66205572",
+          "lit": 66205572,
+          "title": "Архив Буресвета. Книга 3. Давший клятву. Том 1",
+          "author": "Брендон Сандерсон",
+          "year": null,
+          "type": "",
+          "notfinished": false,
+          "rating": 4,
+          "read": true,
+          "note": "",
+          "votes": 0,
+          "big": true,
+          "url": "https://www.litres.ru/book/brendon-sanderson/davshiy-klyatvu-tom-1-66205572/",
+          "cover": "https://cdn.litres.ru/pub/c/cover_415/66205572",
+          "rt5": 4.8,
+          "rt5c": 319,
+          "desc": "Предсказанная Буря бурь обрушилась на мир, вызвав новое Опустошение и вынудив человечество еще раз столкнуться с древним врагом – Приносящими пустоту; их жажду мести подпитывает злобное божество. Теперь будущее зависит только от Далинара Холина, чьи измученные сражениями войска нашли приют в древнем городе Уритиру. Но в стенах оплота Сияющих рыцарей хранятся мрачные секреты, а кровавые тайны прошлого самого Далинара мешают остальным властителям поверить в благородство его помыслов. Час нового испытания близок, однако прежде героям предстоит совершить немало странствий по просторам Рошара и выстоять в битве с темной стороной собственной души.В формате a4.pdf сохранен издательский макет книги.",
+          "dset": 1,
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/brendon-sanderson/davshiy-klyatvu-tom-1-66205572/",
+              "audio": "https://www.litres.ru/audiobook/brendon-sanderson/arhiv-buresveta-kn-3-davshiy-klyatvu-t-1-69242974/",
+              "rating": 4.8,
+              "votes": 319
+            }
+          }
+        },
+        {
+          "id": "lit66205630",
+          "lit": 66205630,
+          "title": "Архив Буресвета. Книга 3. Давший клятву. Том 2",
+          "author": "Брендон Сандерсон",
+          "year": null,
+          "type": "",
+          "notfinished": false,
+          "rating": 4,
+          "read": true,
+          "note": "",
+          "votes": 0,
+          "big": true,
+          "url": "https://www.litres.ru/book/brendon-sanderson/davshiy-klyatvu-tom-2-66205630/",
+          "cover": "https://cdn.litres.ru/pub/c/cover_415/66205630",
+          "rt5": 4.8,
+          "rt5c": 236,
+          "desc": "Предсказанная Буря бурь обрушилась на мир, вызвав новое Опустошение и вынудив человечество еще раз столкнуться с древним врагом – Приносящими пустоту; их жажду мести подпитывает злобное божество. Теперь будущее зависит только от Далинара Холина, чьи измученные сражениями войска нашли приют в древнем городе Уритиру. Но в стенах оплота Сияющих рыцарей хранятся мрачные секреты, а кровавые тайны прошлого самого Далинара мешают остальным властителям поверить в благородство его помыслов. Час нового испытания близок, однако прежде героям предстоит совершить немало странствий по просторам Рошара и выстоять в битве с темной стороной собственной души.В формате a4.pdf сохранен издательский макет книги.",
+          "dset": 1,
+          "sites": {
+            "litres": {
+              "text": "https://www.litres.ru/book/brendon-sanderson/davshiy-klyatvu-tom-2-66205630/",
+              "audio": "https://www.litres.ru/audiobook/brendon-sanderson/arhiv-buresveta-kn-3-davshiy-klyatvu-t-2-69305644/",
+              "rating": 4.8,
+              "votes": 236
+            }
+          }
+        }
+      ],
+      "showAll": true,
+      "note": "",
+      "rating": 0,
+      "unfinished": false,
+      "created": 1797175872329,
+      "updated": 1797427872329,
+      "readingNow": false,
+      "sitesUpdated": 1797354455505
+    }
+  ],
+  "recs": [],
+  "ratingScale": 5
+}
