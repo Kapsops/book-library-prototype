@@ -1679,13 +1679,17 @@ function renderSearch() {
   let out = '<div class="shead"><h2>«' + esc(q) + '» <span class="sfrom">поиск сразу на четырёх сайтах</span></h2>' +
     '<button class="btn mini" data-act="closesearch">Закрыть</button></div>';
   out += '<div class="sdest"><label><input type="checkbox" id="torecs"' + (S.dest === "recs" ? " checked" : "") + '> в рекомендации, а не в библиотеку</label>' +
-    (S.dest === "recs" ? '<span>нажми на книгу — она уйдёт в список «Рекомендации».</span>' : '') + '</div>';
+    (S.dest === "recs" ? '<span>нажми на книгу или на «весь цикл» — выбранное уйдёт в список «Рекомендации».</span>' : '') + '</div>';
   if (S.cycles) {
     out += '<div class="shead" style="margin-top:6px"><h2 class="subheading">' + esc(S.cycles.author) + ' — циклы</h2>' +
       '<button class="btn mini" data-act="backauthors">← к поиску</button></div>';
-    out += '<div class="res">' + S.cycles.list.map((c, i) => '<div class="r" role="button" tabindex="0" data-act="imp-cycle" data-i="' + i + '">' +
-      '<div><div class="rt">' + esc(c.name) + '</div><div class="rm">книг: ' + c.books.length + (c.unfinished ? " · не закончен" : "") + '</div></div>' +
-      '<div class="rr">добавить ›</div></div>').join("") + '</div>';
+    out += '<div class="res">' + S.cycles.list.map((c, i) => {
+      const isRec = S.dest === "recs";
+      const allRec = isRec && c.books.length && c.books.every(b => b.fl != null && recByFl(b.fl));
+      return '<div class="r" role="button" tabindex="0" data-act="imp-cycle" data-i="' + i + '">' +
+        '<div><div class="rt">' + esc(c.name) + '</div><div class="rm">книг: ' + c.books.length + (c.unfinished ? " · не закончен" : "") + '</div></div>' +
+        '<div class="rr">' + (allRec ? "✓ в рекомендациях" : isRec ? "весь цикл в рекомендации ›" : "добавить ›") + '</div></div>';
+    }).join("") + '</div>';
     return out;
   }
   if (S.lookupOnly) {
@@ -1711,8 +1715,10 @@ function renderSearch() {
         const rn = Number(w.rating && w.rating[0]);
         const rating = rn > 0 ? rn.toFixed(1) : "";
         const inrec = !!recByFl(w.work_id);
+        const isCycle = Number(w.work_type_id) === 4;
         const right = S.dest === "recs"
-          ? (inrec ? '✓ в рекомендациях' : (rating ? "★ " + rating + " · " : "") + 'в рекомендации ›')
+          ? (isCycle ? (rating ? "★ " + rating + " · " : "") + 'весь цикл в рекомендации ›'
+            : inrec ? '✓ в рекомендациях' : (rating ? "★ " + rating + " · " : "") + 'в рекомендации ›')
           : ((rating ? "★ " + rating + " " : "") + 'добавить ›');
         const cv = w.pic_edition_id ? "https://fantlab.ru/images/editions/big/" + w.pic_edition_id : "";
         return '<div class="r" role="button" tabindex="0" data-act="imp-work" data-id="' + w.work_id + '">' +
@@ -1751,8 +1757,8 @@ function renderSearch() {
       if (it.notfinished) sub.push("в процессе");
       let right = "", rowAct = "";
       if (S.dest === "recs") {
-        right = recByAt(it.id) ? "✓ в рекомендациях" : "в рекомендации ›";
-        rowAct = ' data-act="at-item" data-i="' + it.__i + '"';
+        right = recByAt(it.id) ? "✓ в рекомендациях" : '<button class="btn mini" data-act="at-item" data-i="' + it.__i + '">эту книгу</button>';
+        if (it.series) right += '<button class="btn mini" data-act="at-rec-cycle" data-i="' + it.__i + '" title="Добавить в рекомендации весь цикл">весь цикл</button>';
       } else if (atInLib(it)) {
         right = "✓ уже в библиотеке";
         rowAct = ' data-act="at-open" data-i="' + it.__i + '"';
@@ -1796,8 +1802,8 @@ function renderSearch() {
       if (rn > 0) sub.push("★ " + rn.toFixed(1) + " из 5" + (it.ratingCount ? " · " + it.ratingCount + " оценок" : ""));
       let right = "", rowAct = "";
       if (S.dest === "recs") {
-        right = recByLitres(it.id) ? "✓ в рекомендациях" : "в рекомендации ›";
-        rowAct = ' data-act="lit-item" data-i="' + it.__i + '"';
+        right = recByLitres(it.id) ? "✓ в рекомендациях" : '<button class="btn mini" data-act="lit-item" data-i="' + it.__i + '">эту книгу</button>';
+        right += '<button class="btn mini" data-act="lit-rec-cycle" data-i="' + it.__i + '" title="Добавить в рекомендации весь цикл">весь цикл</button>';
       } else if (litInLib(it)) {
         right = "✓ уже в библиотеке";
         rowAct = ' data-act="lit-open" data-i="' + it.__i + '"';
@@ -1841,8 +1847,9 @@ function renderSearch() {
       if (it.badge) bits.push(it.badge);
       let right = '';
       const yxCanAdd = it.kind === "book" || it.kind === "audio";
-      if (S.dest === "recs" && yxCanAdd) {
-        right = (it.url && recByYandex(it.url)) ? '✓ в рекомендациях' : '<button class="btn mini" data-act="yx-rec" data-i="' + it.__i + '">в рекомендации</button>';
+      if (S.dest === "recs") {
+        if (yxCanAdd) right = (it.url && recByYandex(it.url)) ? '✓ в рекомендациях' : '<button class="btn mini" data-act="yx-rec" data-i="' + it.__i + '">эту книгу</button>';
+        if (yxCanAdd || it.kind === "series") right += '<button class="btn mini" data-act="yx-rec-cycle" data-i="' + it.__i + '" title="Добавить в рекомендации весь цикл">весь цикл</button>';
       } else if (yandexInLib(it)) {
         right = '<button class="btn mini" data-act="yx-open" data-i="' + it.__i + '">✓ уже в библиотеке</button>';
       } else if (yxCanAdd) {
@@ -1872,6 +1879,46 @@ function renderSearch() {
 function recByFl(id) { return (S.data.recs || []).find(r => r.fl && String(r.fl) === String(id)); }
 function recByAt(id) { return (S.data.recs || []).find(r => r.url === "https://author.today/work/" + id); }
 function recByYandex(url) { return (S.data.recs || []).find(r => r.url === url); }
+function sameRecBook(a, b) {
+  if (!a || !b) return false;
+  return ["fl", "lit", "at", "yx"].some(k => a[k] != null && a[k] !== "" && b[k] != null && b[k] !== "" && String(a[k]) === String(b[k]))
+    || !!(a.url && b.url && a.url === b.url);
+}
+function recFromSeriesBook(sr, b) {
+  const r = { id: uid(), title: b.title || "—", author: b.author || b.authors || sr.author || "",
+    cover: coverUrl(b.cover || ""), done: false, created: Date.now() };
+  if (b.fl != null) { r.fl = b.fl; r.year = b.year || null; r.fr = b.fr || 0; }
+  if (b.lit != null) { r.lit = b.lit; r.rt5 = b.rt5 || 0; r.rt5c = b.rt5c || 0; }
+  if (b.at != null) r.at = b.at;
+  if (b.yx != null) r.yx = b.yx;
+  r.url = b.url || (b.fl != null ? "https://fantlab.ru/work" + b.fl
+    : b.lit != null ? "https://www.litres.ru/book/" + b.lit + "/"
+    : b.at != null ? "https://author.today/work/" + b.at
+    : b.yx != null ? "https://books.yandex.ru/books/" + b.yx : "");
+  return r;
+}
+function addSeriesToRecs(sr) {
+  if (!Array.isArray(S.data.recs)) S.data.recs = [];
+  const books = (sr && sr.books) || [];
+  let added = 0, skipped = 0;
+  books.forEach(b => {
+    const r = recFromSeriesBook(sr, b);
+    if (!r.title || r.title === "—" || S.data.recs.some(x => sameRecBook(x, r))) { skipped++; return; }
+    S.data.recs.push(r); added++;
+  });
+  return { added, skipped, total: books.length };
+}
+function recSeriesMessage(sr, r) {
+  const title = (sr && sr.title) || "цикл";
+  let msg;
+  if (!r.total) msg = "В цикле «" + title + "» нет книг — добавить в рекомендации нечего.";
+  else if (!r.added) msg = "Весь цикл «" + title + "» уже в рекомендациях.";
+  else msg = "В рекомендациях: «" + title + "» — добавлено книг: " + r.added +
+    (r.skipped ? " (ещё " + r.skipped + " уже были)" : "") + ".";
+  if (sr && sr.partial && sr.total) msg += " Яндекс показал книг: " + r.total + " из " + sr.total +
+    " — остальные пока доступны только на сайте.";
+  return msg;
+}
 function renderRecs() {
   const recs = (S.data.recs || []).slice().sort((a, b) => (b.created || 0) - (a.created || 0));
   const rows = recs.map(r => {
@@ -1901,7 +1948,7 @@ function renderRecs() {
     '<div class="head"><div><div class="eyebrow">на потом</div><h1>Рекомендации</h1>' +
     '<p class="recintro">Книги, которые ты заметила и хочешь почитать.</p></div>' +
     '<div class="hactions"><button class="btn" data-act="recsback">← к сериям</button></div></div>' +
-    '<div class="rechint"><span>Добавить просто: напиши в поиске сверху фамилию автора или часть названия, отметь галочку <b>«в рекомендации»</b> и нажми на книгу в результатах.</span>' +
+    '<div class="rechint"><span>Добавить просто: напиши в поиске сверху фамилию автора или часть названия, отметь галочку <b>«в рекомендации»</b> и нажми на книгу или на <b>«весь цикл»</b> в результатах.</span>' +
       '<button class="btn" data-act="recsearch">искать книгу →</button></div>' +
     (rows ? '<div class="reclist">' + rows + '</div>'
           : '<div class="busy" role="status">Пока пусто. Найди первую книгу в поиске сверху.</div>') +
@@ -2025,6 +2072,24 @@ $("#main").addEventListener("click", async e => {
     if (sr) { S.sel = sr.id; S.mode = "detail"; S.msg = ""; renderAll(); }
     return;
   }
+  if (act === "lit-rec-cycle") {
+    const it = S.ltres && S.ltres.items[Number(t.dataset.i)];
+    if (!it) return;
+    const row = t.closest(".r");
+    if (row && row.dataset.busy) return;
+    if (row) row.dataset.busy = "1";
+    if (t.tagName === "BUTTON") { t.disabled = true; t.textContent = "Загружаю…"; }
+    try {
+      const w = await getJSON("/api/litres/work?id=" + it.id);
+      const sr = w.series && w.series.id
+        ? seriesFromLitresSeries(await getJSON("/api/litres/series?id=" + w.series.id))
+        : seriesFromLitresWork(w);
+      const r = addSeriesToRecs(sr);
+      S.msg = recSeriesMessage(sr, r);
+      save(); renderAll();
+    } catch (err) { alert("Не получилось: " + err.message); renderMain(); }
+    return;
+  }
   if (act === "lit-item" || act === "lit-one" || act === "lit-cycle") {
     const it = S.ltres && S.ltres.items[Number(t.dataset.i)];
     if (!it) return;
@@ -2062,6 +2127,23 @@ $("#main").addEventListener("click", async e => {
     const it = S.atres && S.atres.items[Number(t.dataset.i)];
     const sr = it && atSeriesFor(it);
     if (sr) { S.sel = sr.id; S.mode = "detail"; S.msg = ""; renderAll(); }
+    return;
+  }
+  if (act === "at-rec-cycle") {
+    const it = S.atres && S.atres.items[Number(t.dataset.i)];
+    if (!it) return;
+    const row = t.closest(".r");
+    if (row && row.dataset.busy) return;
+    if (row) row.dataset.busy = "1";
+    if (t.tagName === "BUTTON") { t.disabled = true; t.textContent = "Загружаю…"; }
+    try {
+      const sr = it.series && it.series.id
+        ? seriesFromAtSeries(await getJSON("/api/at/series?id=" + it.series.id))
+        : seriesFromAtWork(await getJSON("/api/at/work?id=" + it.id));
+      const r = addSeriesToRecs(sr);
+      S.msg = recSeriesMessage(sr, r);
+      save(); renderAll();
+    } catch (err) { alert("Не получилось: " + err.message); renderMain(); }
     return;
   }
   if (act === "at-item" || act === "at-one" || act === "at-cycle") {
@@ -2107,6 +2189,30 @@ $("#main").addEventListener("click", async e => {
     const it = S.yres && S.yres.items[Number(t.dataset.i)];
     const sr = it && yandexSeriesFor(it);
     if (sr) { S.sel = sr.id; S.mode = "detail"; S.msg = ""; renderAll(); }
+    return;
+  }
+  if (act === "yx-rec-cycle") {
+    const it = S.yres && S.yres.items[Number(t.dataset.i)];
+    if (!it) return;
+    const row = t.closest(".r");
+    if (row && row.dataset.busy) return;
+    if (row) row.dataset.busy = "1";
+    if (t.tagName === "BUTTON") { t.disabled = true; t.textContent = "Загружаю…"; }
+    try {
+      const id = encodeURIComponent(it.id || it.uid || "");
+      let sr;
+      if (it.kind === "series") {
+        sr = seriesFromYandexSeries(await getJSON("/api/yandex/series?id=" + id));
+      } else {
+        const w = await getJSON("/api/yandex/book?id=" + id + "&kind=" + encodeURIComponent(it.kind));
+        sr = w.series && w.series.id
+          ? seriesFromYandexSeries(await getJSON("/api/yandex/series?id=" + encodeURIComponent(w.series.id)))
+          : seriesFromYandexWork(w);
+      }
+      const r = addSeriesToRecs(sr);
+      S.msg = recSeriesMessage(sr, r);
+      save(); renderAll();
+    } catch (err) { alert("Не получилось: " + err.message); renderMain(); }
     return;
   }
   if (act === "yx-one" || act === "yx-cycle") {
@@ -2278,6 +2384,16 @@ $("#main").addEventListener("click", async e => {
     const id = t.dataset.id;
     if (S.dest === "recs") {
       const w = ((S.results && S.results.works) || []).find(x => String(x.work_id) === String(id));
+      if (w && Number(w.work_type_id) === 4) {
+        t.innerHTML = '<div class="rt">Загружаю…</div>';
+        try {
+          const sr = await importWork(id);
+          const r = addSeriesToRecs(sr);
+          S.msg = recSeriesMessage(sr, r);
+          save(); renderAll();
+        } catch (err) { alert("Не получилось: " + err.message); renderMain(); }
+        return;
+      }
       const name = w ? (w.rusname || w.fullname || w.name || "—") : "";
       if (!w || !name) return;
       if (recByFl(id)) { S.msg = "Эта книга уже в рекомендациях: " + name; renderMain(); return; }
@@ -2296,7 +2412,18 @@ $("#main").addEventListener("click", async e => {
     return;
   }
   if (act === "imp-author") { openAuthor(t.dataset.id, t.dataset.name); return; }
-  if (act === "imp-cycle") { const c = S.cycles.list[Number(t.dataset.i)]; if (c) importCycle(c); return; }
+  if (act === "imp-cycle") {
+    const c = S.cycles.list[Number(t.dataset.i)];
+    if (c) {
+      if (S.dest === "recs") {
+        const sr = { title: c.name, author: S.cycles.author, books: c.books };
+        const r = addSeriesToRecs(sr);
+        S.msg = recSeriesMessage(sr, r);
+        save(); renderAll();
+      } else importCycle(c);
+    }
+    return;
+  }
   if (act === "tab") { S.tab = t.dataset.tab; renderMain(); return; }
   if (act === "backauthors") { S.cycles = null; renderMain(); return; }
   if (act === "closesearch") { S.mode = "detail"; renderAll(); return; }

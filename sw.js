@@ -1,6 +1,6 @@
 /* Service worker прототипа: кладём оболочку в кэш, чтобы страница открывалась без сети.
    Данные и токены он не кэширует — они уже лежат в IndexedDB приложения. */
-const CACHE = 'booklib-proto-shell-v4';
+const CACHE = 'booklib-proto-shell-v5';
 const APP_SHELL = [
   './', './index.html', './proto.css', './config.js', './sync-core.js', './storage-yandex.js',
   './local-bridge.js', './manifest.webmanifest', './seed/demo-library.json',
