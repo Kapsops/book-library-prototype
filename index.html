@@ -1618,6 +1618,7 @@ function renderMainInner() {
         bulkHtml +
         '<div class="hactions">' +
           '<button class="btn primary" data-act="all">' + (allRead ? "Снять все" : "Отметить все") + '</button>' +
+          '<button type="button" class="btn" data-act="recs-series" title="Добавить все книги этой серии в «Рекомендации». Серия и твои отметки останутся в библиотеке.">в рекомендации</button>' +
           (canRefresh && hasUnfinished(s) ? '<button type="button" class="btn" data-act="newscheck" title="Проверить, не вышли ли новые книги этой серии">Проверить новинки</button>' : "") +
           (genreAvailable ? '<button type="button" class="btn toggle' + (S.showGenre ? " on" : "") + '" data-act="gencol" aria-pressed="' + (S.showGenre ? "true" : "false") + '" title="Показать или скрыть жанр">жанр</button>' : "") +
           (ratingAvailable ? '<button type="button" class="btn toggle' + (S.showRating ? " on" : "") + '" data-act="frcol" aria-pressed="' + (S.showRating ? "true" : "false") + '" title="Показать или скрыть оценки и счётчики с сайтов">оценки</button>' : "") +
@@ -1886,7 +1887,7 @@ function sameRecBook(a, b) {
 }
 function recFromSeriesBook(sr, b) {
   const r = { id: uid(), title: b.title || "—", author: b.author || b.authors || sr.author || "",
-    cover: coverUrl(b.cover || ""), done: false, created: Date.now() };
+    cover: coverUrl(b.cover || ""), done: !!b.read, created: Date.now() };
   if (b.fl != null) { r.fl = b.fl; r.year = b.year || null; r.fr = b.fr || 0; }
   if (b.lit != null) { r.lit = b.lit; r.rt5 = b.rt5 || 0; r.rt5c = b.rt5c || 0; }
   if (b.at != null) r.at = b.at;
@@ -1901,8 +1902,10 @@ function addSeriesToRecs(sr) {
   if (!Array.isArray(S.data.recs)) S.data.recs = [];
   const books = (sr && sr.books) || [];
   let added = 0, skipped = 0;
+  const created = Date.now();
   books.forEach(b => {
     const r = recFromSeriesBook(sr, b);
+    r.created = created;
     if (!r.title || r.title === "—" || S.data.recs.some(x => sameRecBook(x, r))) { skipped++; return; }
     S.data.recs.push(r); added++;
   });
@@ -1948,7 +1951,7 @@ function renderRecs() {
     '<div class="head"><div><div class="eyebrow">на потом</div><h1>Рекомендации</h1>' +
     '<p class="recintro">Книги, которые ты заметила и хочешь почитать.</p></div>' +
     '<div class="hactions"><button class="btn" data-act="recsback">← к сериям</button></div></div>' +
-    '<div class="rechint"><span>Добавить просто: напиши в поиске сверху фамилию автора или часть названия, отметь галочку <b>«в рекомендации»</b> и нажми на книгу или на <b>«весь цикл»</b> в результатах.</span>' +
+    '<div class="rechint"><span>Добавить из поиска: напиши фамилию автора или часть названия, отметь галочку <b>«в рекомендации»</b> и нажми на книгу или на <b>«весь цикл»</b>. А уже добавленную серию открой и нажми <b>«в рекомендации»</b> — библиотека останется как была.</span>' +
       '<button class="btn" data-act="recsearch">искать книгу →</button></div>' +
     (rows ? '<div class="reclist">' + rows + '</div>'
           : '<div class="busy" role="status">Пока пусто. Найди первую книгу в поиске сверху.</div>') +
@@ -2275,6 +2278,16 @@ $("#main").addEventListener("click", async e => {
   }
   if (act === "recsearch") { S.dest = "recs"; const q = $("#q"); if (q) { q.focus(); q.select(); } return; }
   if (act === "recsback") { S.mode = "detail"; renderAll(); return; }
+  if (act === "recs-series" && s) {
+    const r = addSeriesToRecs(s);
+    let text = recSeriesMessage(s, r);
+    if (r.added) text += " Серия осталась в библиотеке.";
+    S.news = { sid: s.id, kind: r.added ? "ok" : "info", text };
+    S.msg = text;
+    if (r.added) save();
+    renderAll();
+    return;
+  }
   if (act === "readnow" && s) { s.readingNow = !s.readingNow; s.updated = Date.now(); save(); renderAll(); return; }
   if (act === "fmt" && book && s) {
     const f = bookFormats(book);
